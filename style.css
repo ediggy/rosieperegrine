@@ -1,0 +1,621 @@
+:root {
+    --bg: #fbf7f4;
+    --panel: #fffdfb;
+    --ink: #322b35;
+    --muted: #6f636e;
+    --accent: #704464;
+    --line: #e8dbe1
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, serif
+}
+
+body.dark {
+    --bg: #1e1a22;
+    --panel: #2a232d;
+    --ink: #f7ecf3;
+    --muted: #c9b7c4;
+    --accent: #e4b2d2;
+    --line: #493a47
+}
+
+a {
+    color: var(--accent)
+}
+
+button {
+    cursor: pointer;
+    font: inherit
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px clamp(20px, 5vw, 70px);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    gap: 15px
+}
+
+.logo {
+    font: 700 13px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-decoration: none
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+nav a,
+nav button {
+    font: 12px Arial, sans-serif;
+    text-decoration: none;
+    color: var(--ink)
+}
+
+nav button,
+.filters button,
+.read-controls button {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 9px 13px
+}
+
+.hero {
+    text-align: center;
+    padding: 130px 20px;
+    background: radial-gradient(ellipse at 80% 20%, #e9cddd66, transparent 45%), radial-gradient(ellipse at 15% 80%, #e9d5c766, transparent 48%)
+}
+
+.eyebrow {
+    font: 700 11px Arial, sans-serif;
+    letter-spacing: 2.5px;
+    color: var(--accent)
+}
+
+h1 {
+    font-size: clamp(55px, 9vw, 105px);
+    line-height: 1.04;
+    max-width: 800px;
+    margin: 25px auto;
+    font-weight: normal
+}
+
+h1 em {
+    color: var(--accent)
+}
+
+.hero p {
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.6
+}
+
+.button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 16px 25px;
+    background: #704464;
+    color: white;
+    text-decoration: none;
+    font: 13px Arial, sans-serif;
+    border-radius: 4px
+}
+
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 90px 25px
+}
+
+h2 {
+    font-size: clamp(34px, 5vw, 55px);
+    font-weight: normal;
+    margin: 17px 0 25px
+}
+
+.about,
+.contact {
+    text-align: center;
+    max-width: 740px
+}
+
+.about p,
+.contact p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: var(--muted)
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 30px 0
+}
+
+.filters .active {
+    background: var(--accent);
+    color: var(--bg)
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px
+}
+
+.card .tag {
+    font: 11px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent)
+}
+
+.card h3 {
+    font-size: 29px;
+    font-weight: normal;
+    margin: 20px 0 10px
+}
+
+.card p {
+    line-height: 1.65;
+    color: var(--muted)
+}
+
+.card a {
+    margin-top: auto;
+    font: 13px Arial, sans-serif
+}
+
+.reader {
+    max-width: 760px
+}
+
+.reader h1 {
+    font-size: clamp(40px, 7vw, 70px)
+}
+
+.reader .subtitle {
+    color: var(--muted);
+    line-height: 1.6
+}
+
+.chapter {
+    font-size: var(--font-size, 19px);
+    line-height: 1.95;
+    margin-top: 55px
+}
+
+.chapter p {
+    margin: 0 0 1.35em
+}
+
+.chapter .break {
+    text-align: center;
+    color: var(--accent);
+    margin: 45px 0
+}
+
+.chapter-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 50px 0
+}
+
+.read-controls {
+    display: flex;
+    gap: 8px;
+    margin: 30px 0
+}
+
+.notice {
+    border-left: 3px solid var(--accent);
+    padding: 12px 18px;
+    background: var(--panel);
+    color: var(--muted);
+    font: 13px/1.6 Arial, sans-serif
+}
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 12px Arial, sans-serif
+}
+
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    background: var(--panel);
+    padding: 10px
+}
+
+.skip:focus {
+    top: 10px
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px
+}
+
+@media(max-width:600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    nav {
+        gap: 14px
+    }
+
+    .hero {
+        padding: 95px 20px
+    }
+
+    .section {
+        padding: 65px 20px
+    }
+}
+
+/* Romantic literary archive */
+.hero {
+    padding: 115px 20px 100px;
+    background: radial-gradient(ellipse at 12% 20%, #ecd9e180, transparent 44%), radial-gradient(ellipse at 85% 85%, #efe2d180, transparent 45%)
+}
+
+.hero:before {
+    content: '✿  ✧  ✿';
+    display: block;
+    color: var(--accent);
+    letter-spacing: 25px;
+    opacity: .65;
+    font-size: 24px;
+    margin-bottom: 35px
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(52px, 8vw, 92px)
+}
+
+.hero p {
+    max-width: 560px;
+    margin: 20px auto
+}
+
+.section {
+    padding-top: 70px
+}
+
+.cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+}
+
+.card {
+    border-radius: 2px;
+    box-shadow: 0 9px 35px #59324b0a;
+    min-height: 280px
+}
+
+.card:before {
+    content: '✧';
+    color: var(--accent);
+    font-size: 26px
+}
+
+.card h3 {
+    font-style: italic
+}
+
+.filters button.active {
+    background: #704464;
+    color: #fff
+}
+
+.reader {
+    min-height: 65vh
+}
+
+body.dark .hero {
+    background: radial-gradient(ellipse at 12% 20%, #59394b66, transparent 44%), radial-gradient(ellipse at 85% 85%, #4b394966, transparent 45%)
+}
+
+/* Romantic literary archive */
+.hero {
+    padding: 115px 20px 100px;
+    background: radial-gradient(ellipse at 12% 20%, #ecd9e180, transparent 44%), radial-gradient(ellipse at 85% 85%, #efe2d180, transparent 45%)
+}
+
+.hero:before {
+    content: '✿  ✧  ✿';
+    display: block;
+    color: var(--accent);
+    letter-spacing: 25px;
+    opacity: .65;
+    font-size: 24px;
+    margin-bottom: 35px
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(52px, 8vw, 92px)
+}
+
+.hero p {
+    max-width: 560px;
+    margin: 20px auto
+}
+
+.section {
+    padding-top: 70px
+}
+
+.cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+}
+
+.card {
+    border-radius: 2px;
+    box-shadow: 0 9px 35px #59324b0a;
+    min-height: 280px
+}
+
+.card:before {
+    content: '✧';
+    color: var(--accent);
+    font-size: 26px
+}
+
+.card h3 {
+    font-style: italic
+}
+
+.filters button.active {
+    background: #704464;
+    color: #fff
+}
+
+.reader {
+    min-height: 65vh
+}
+
+body.dark .hero {
+    background: radial-gradient(ellipse at 12% 20%, #59394b66, transparent 44%), radial-gradient(ellipse at 85% 85%, #4b394966, transparent 45%)
+}
+
+/* =========================
+   CHAPTER MENU BUTTON
+========================= */
+
+.chapter-menu-button {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 10px 18px;
+
+    background: #8b5e6b;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.chapter-menu-button:hover {
+    background: #704653;
+}
+
+
+/* =========================
+   CHAPTER SIDEBAR
+========================= */
+
+.chapter-sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: min(320px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+
+    background: #fffaf8;
+    color: #33272b;
+
+    z-index: 1001;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.chapter-sidebar.open {
+    transform: translateX(0);
+}
+
+
+/* Sidebar header */
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px;
+
+    border-bottom: 1px solid #e5d5d8;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+
+    color: inherit;
+    font-size: 2rem;
+
+    cursor: pointer;
+}
+
+
+/* Chapter list */
+
+.sidebar-chapters {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 15px;
+}
+
+.sidebar-chapters a {
+    display: block;
+
+    padding: 12px 15px;
+    margin-bottom: 5px;
+
+    color: #6e4c58;
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    overflow-wrap: anywhere;
+
+    transition: background 0.2s;
+}
+
+.sidebar-chapters a:hover {
+    background: #f5e8ec;
+}
+
+.sidebar-chapters a.active {
+    background: #8b5e6b;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* =========================
+   BACKGROUND OVERLAY
+========================= */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.sidebar-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================
+   CHAPTER NUMBER NAVIGATION
+========================= */
+
+.chapter-links {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    margin: 30px 0;
+    padding: 15px;
+}
+
+.chapter-links a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 36px;
+    min-height: 36px;
+
+    padding: 6px 10px;
+    box-sizing: border-box;
+
+    color: #8b5e6b;
+    text-decoration: none;
+
+    border-radius: 5px;
+
+    transition: background 0.2s;
+}
+
+.chapter-links a:hover {
+    background: #f5e8ec;
+}
+
+.chapter-links a.active {
+    background: #8b5e6b;
+    color: white;
+
+    font-weight: bold;
+}
