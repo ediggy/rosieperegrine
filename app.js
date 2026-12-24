@@ -188,7 +188,6 @@ const loadScript = (src) => new Promise(
         document.body.append(sidebar, overlay);
         host.append(menuButton);
 
-        console.log("chapter declare: ", chapter);
         const h = document.createElement('h2');
         h.textContent = 'Chapter ' + (chapterIndex + 1) + ': ' + chapter.title;
 
