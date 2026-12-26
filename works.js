@@ -13,26 +13,26 @@ window.WORKS = [
         ] 
     },
 
-    { 
-        slug: "original-coming-soon", 
-        title: "An Original Story", 
-        type: "original", 
-        status: "Coming soon", 
-        description: "A home for your original fiction.", 
-        chapters: [
+    // { 
+    //     slug: "original-coming-soon", 
+    //     title: "An Original Story", 
+    //     type: "original", 
+    //     status: "Coming soon", 
+    //     description: "A home for your original fiction.", 
+    //     chapters: [
 
-        ] 
-    },
+    //     ] 
+    // },
 
-    { 
-        slug: "original-coming-soon", 
-        title: "An Original Story", 
-        type: "original", 
-        status: "Coming soon", 
-        description: "A home for your original fiction.", 
-        chapters: [
+    // { 
+    //     slug: "original-coming-soon", 
+    //     title: "An Original Story", 
+    //     type: "original", 
+    //     status: "Coming soon", 
+    //     description: "A home for your original fiction.", 
+    //     chapters: [
 
-        ] 
-    }
+    //     ] 
+    // }
 
 ];

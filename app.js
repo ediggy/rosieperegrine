@@ -19,6 +19,7 @@ const loadScript = (src) => new Promise(
 
     const bio = document.querySelector('#bio');
     if (bio) bio.textContent = author.bio;
+    author.email = `${author.emailUser}@${author.emailDomain}`
     const contact = document.querySelector('#contact-link');
     if (contact) {
         contact.textContent = author.email;
@@ -98,13 +99,25 @@ const loadScript = (src) => new Promise(
 
         const chapterIndex = Math.max(0, Math.min(w.chapters.length - 1, Number.parseInt(params.get('chapter') || '1', 10) - 1 || 0));
         const chapter = w.chapters[chapterIndex];
+
+        // COMMENT LINK
+        const commentLink = document.querySelector('#comment-link');
+
+        if (commentLink) {
+            const commentParams = new URLSearchParams({
+                story: w.slug,
+                chapter: chapterIndex + 1
+            });
+
+            commentLink.href = 'comment.html?' + commentParams.toString();
+        }
         
         // CHAPTER SIDEBAR
         const sidebar = document.createElement('nav');
         sidebar.className = 'chapter-sidebar';
         sidebar.id = 'chapter-sidebar';
         sidebar.setAttribute('aria-label', 'Chapter navigation');
-
+        
         const sidebarHeader = document.createElement('div');
         sidebarHeader.className = 'sidebar-header';
 
@@ -266,4 +279,143 @@ const loadScript = (src) => new Promise(
         host.append(links);
 
     }
+
+    // =========================
+    // COMMENT PAGE
+    // =========================
+
+    const commentForm = document.querySelector('#comment-form');
+
+    if (commentForm) {
+
+        // Get story and chapter from URL
+        const params = new URLSearchParams(location.search);
+
+        const storySlug = params.get('story');
+        const chapterNumber = Number(params.get('chapter'));
+
+        const work = works.find(w => w.slug === storySlug);
+
+        if (
+            work &&
+            Number.isInteger(chapterNumber) &&
+            chapterNumber >= 1 &&
+            chapterNumber <= work.chapters.length
+        ) {
+
+            const chapter = work.chapters[chapterNumber - 1];
+
+            const storyTitle = work.title;
+            const chapterTitle =
+                `Chapter ${chapterNumber}: ${chapter.title}`;
+
+            // Populate hidden fields
+            document.querySelector('#comment-story').value = storyTitle;
+            document.querySelector('#comment-chapter').value = chapterTitle;
+
+            // Display story context
+            document.querySelector('#comment-context').textContent =
+                `${storyTitle} · ${chapterTitle}`;
+
+            // Return to chapter URL
+            const returnURL =
+                'work.html?story=' +
+                encodeURIComponent(work.slug) +
+                '&chapter=' +
+                chapterNumber;
+
+            document.querySelector('#cancel-comment').href = returnURL;
+
+            // Sections
+            const writeSection = document.querySelector('#comment-write');
+            const previewSection = document.querySelector('#comment-preview');
+
+            // Form fields
+            const nameInput = document.querySelector('#name');
+            const messageInput = document.querySelector('#message');
+
+            // Preview elements
+            const previewTo = document.querySelector('#preview-to');
+            const previewSubject = document.querySelector('#preview-subject');
+            const previewBody = document.querySelector('#preview-body');
+
+            // Buttons
+            const editButton = document.querySelector('#edit-comment');
+            const sendButton = document.querySelector('#send-comment');
+
+            let mailtoLink = '';
+
+            // =========================
+            // STEP 1: PREVIEW
+            // =========================
+
+            commentForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const name = nameInput.value.trim() ? name: "left blank";
+                const message = messageInput.value.trim();
+
+                if (!name || !message) return;
+
+                const subject =
+                    `Comment on ${storyTitle} - ${chapterTitle}`;
+
+                const body =
+                    `Story: ${storyTitle}\n` +
+                    `Chapter: ${chapterTitle}\n` +
+                    `Reader: ${name}\n\n` +
+                    `Comment:\n${message}`;
+
+                // Build mailto link
+                mailtoLink =
+                    `mailto:${author.email}` +
+                    `?subject=${encodeURIComponent(subject)}` +
+                    `&body=${encodeURIComponent(body)}`;
+
+                // Display preview
+                previewTo.textContent = author.email;
+                previewSubject.textContent = subject;
+                previewBody.textContent = body;
+
+                // Switch sections
+                writeSection.hidden = true;
+                previewSection.hidden = false;
+
+                // Scroll to preview
+                previewSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+
+            // =========================
+            // STEP 2: EDIT
+            // =========================
+
+            editButton.addEventListener('click', () => {
+                previewSection.hidden = true;
+                writeSection.hidden = false;
+
+                nameInput.focus();
+            });
+
+            // =========================
+            // STEP 3: SEND
+            // =========================
+
+            sendButton.addEventListener('click', () => {
+                if (mailtoLink) {
+                    window.location.href = mailtoLink;
+                }
+            });
+
+        } else {
+            // Invalid story/chapter
+            document.querySelector('#comment-write').hidden = true;
+
+            document.querySelector('#comment-context').textContent =
+                'Sorry, this chapter could not be found.';
+        }
+    }
+
 })().catch(console.error);
