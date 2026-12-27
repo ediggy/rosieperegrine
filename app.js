@@ -324,6 +324,12 @@ const loadScript = (src) => new Promise(
                 '&chapter=' +
                 chapterNumber;
 
+            const backLink = document.querySelector('#back-to-chapter');
+
+            if (backLink) {
+                backLink.href = returnURL;
+            }
+
             document.querySelector('#cancel-comment').href = returnURL;
 
             // Sections
@@ -352,7 +358,7 @@ const loadScript = (src) => new Promise(
             commentForm.addEventListener('submit', (event) => {
                 event.preventDefault();
 
-                const name = nameInput.value.trim() ? name: "left blank";
+                const name = nameInput.value.trim() ? nameInput.value.trim(): "left blank";
                 const message = messageInput.value.trim();
 
                 if (!name || !message) return;

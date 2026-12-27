@@ -3,60 +3,103 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Leave a Comment | Stories</title>
+
     <link rel="stylesheet" href="style.css">
     <script defer src="app.js"></script>
 </head>
 
 <body>
+
+    <!-- HEADER -->
     <header>
-        <a class="logo" href="index.html">✿ Your Pen Name</a>
-        <nav>
-            <a href="javascript:history.back()">← Back to Story</a>
-        </nav>
+        <a class="logo" href="index.html">
+            ✿ <span data-pen-name>Rosie Peregrine</span>
+        </a>
     </header>
 
-    <main id="main" class="section reader">
+    <main id="main" class="section reader comment-page">
 
-        <p>Before you comment</p>
+        <!-- PAGE HEADING -->
+        <div class="comment-heading">
+            <span class="eyebrow">A NOTE TO THE AUTHOR</span>
 
-<p> website doesn't collect or store comments directly. Instead, your comment will be prepared as an email that you can send through your own email application.
-</p>
-<p>After reviewing your message, click "Open Email to Send" and send it from your email application. This helps keep the site simple and reduces automated spam.</p>
+            <h1>Leave a Comment</h1>
 
-        <h1>Leave a Comment</h1>
+            <p id="comment-context"></p>
+        </div>
 
-        <p id="comment-context"></p>
+        <!-- COMMENT INFORMATION -->
+        <aside class="comment-notice">
+            <h2>Before you comment</h2>
+
+            <p>
+                This website doesn't collect or store comments directly.
+                Instead, your comment will be prepared as an email that
+                you can send through your own email application.
+            </p>
+
+            <p>
+                After reviewing your message, select
+                <strong>Open Email to Send</strong> and send it from your
+                email application. This helps keep the site simple and
+                reduces automated spam.
+            </p>
+        </aside>
 
         <!-- STEP 1: WRITE COMMENT -->
         <section id="comment-write">
 
             <form id="comment-form">
 
+                <!-- Story information -->
                 <input type="hidden" id="comment-story" name="story">
                 <input type="hidden" id="comment-chapter" name="chapter">
 
-                <label for="name">Name</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Your name (optional)"
-                >
+                <!-- Name -->
+                <div class="form-field">
+                    <label for="name">
+                        Your Name <span>(optional)</span>
+                    </label>
 
-                <label for="message">Your Comment</label>
-                <textarea
-                    id="message"
-                    name="message"
-                    rows="8"
-                    placeholder="Share your thoughts..."
-                    required
-                ></textarea>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="How should I address you?"
+                    >
+                </div>
 
-                <button type="submit" class="button">
-                    Preview Comment →
-                </button>
+                <!-- Comment -->
+                <div class="form-field">
+                    <label for="message">Your Comment</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="8"
+                        placeholder="I'd love to hear your thoughts..."
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Form actions -->
+                <div class="comment-actions">
+
+                    <a id="back-to-chapter" href="index.html">
+                        ← Back to Story
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="button comment-primary"
+                    >
+                        Preview Comment →
+                    </button>
+
+                </div>
 
             </form>
 
@@ -65,38 +108,58 @@
         <!-- STEP 2: PREVIEW COMMENT -->
         <section id="comment-preview" hidden>
 
-            <h2>Review Your Comment</h2>
+            <!-- Preview heading -->
+            <div class="preview-heading">
+                <span class="eyebrow">ALMOST THERE</span>
 
-            <p>
-                Your email will look like this:
-            </p>
+                <h2>Review Your Comment</h2>
 
+                <p>
+                    Take a moment to review your message before opening
+                    your email application.
+                </p>
+            </div>
+
+            <!-- Email preview -->
             <div class="email-preview">
 
-                <p>
-                    <strong>To:</strong>
-                    <span id="preview-to"></span>
-                </p>
+                <div class="email-preview-header">
 
-                <p>
-                    <strong>Subject:</strong>
-                    <span id="preview-subject"></span>
-                </p>
+                    <p>
+                        <strong>To</strong>
+                        <span id="preview-to"></span>
+                    </p>
 
-                <hr>
+                    <p>
+                        <strong>Subject</strong>
+                        <span id="preview-subject"></span>
+                    </p>
 
-                <pre id="preview-body"></pre>
+                </div>
+
+                <div class="email-preview-content">
+                    <pre id="preview-body"></pre>
+                </div>
 
             </div>
 
+            <!-- Preview actions -->
             <div class="comment-actions">
 
-                <button type="button" id="edit-comment">
-                    ← Edit
+                <button
+                    type="button"
+                    id="edit-comment"
+                    class="comment-secondary"
+                >
+                    ← Edit Comment
                 </button>
 
-                <button type="button" id="send-comment" class="button">
-                    Open Email to Send Comment →
+                <button
+                    type="button"
+                    id="send-comment"
+                    class="button comment-primary"
+                >
+                    Open Email to Send →
                 </button>
 
                 <a id="cancel-comment" href="index.html">
